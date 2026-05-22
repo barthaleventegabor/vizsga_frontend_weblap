@@ -1,0 +1,9 @@
+.custombtn{
+    background-color: var(--pc);
+    color: white;
+}
+
+.chefinfo{
+    display: flex;
+
+}

@@ -1,0 +1,50 @@
+<h1>Séf Bérlés</h1>
+<form [formGroup]="reserveForm" (ngSubmit)="addReserve()">
+    <input formControlName="dateRange" type="text" class="form-control" id="dateRange" placeholder="Válassza ki a dátumot" readonly>
+    <div class="mt-3 d-flex gap-2">
+        <button class="btn custombtn" type="submit">Foglalás elküldése</button>
+    </div>
+</form>
+<div >
+@if(reserveClicked){
+    <h2 class="">A Séf</h2>
+    <div class = "chefinfo">
+    
+    <p class="me-4">{{this.reserveForm.value.name}}</p>
+    <p class="me-4">{{this.reserveForm.value.cuisine}}</p>
+    <p class="me-4">{{this.reserveForm.value.baseFee}}</p>
+    <p class="me-4">{{this.reserveForm.value.dailyRate}}</p>
+    </div>
+    <button class="btn custombtn" type="button" (click)="clearReserveFields()">Mégsem</button>
+}
+@if (reserveSuccess) {
+<div class="alert alert-success" role="alert">
+  Foglalás sikeresen elküldve!
+</div>
+}
+@if (errorMessage != '') {
+    <div class="alert alert-danger" role="alert" >
+    {{ errorMessage }}
+    </div>
+}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @for(chef of chefs | nameorcuisine: searchTerm; track chef.id){
+        <div class="col">
+            <div class="card h-100">
+            <img src="{{ chef.image }}" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{ chef.name }}</h5>
+                <p class="card-text">{{ chef.cuisine }}</p>
+                <p class="card-text">{{ chef.description }}</p>
+                <p class="card-text">Napi díj: {{ chef.daily_rate }} Є/nap</p>
+                <p class="card-text">Alapdíj: {{ chef.base_fee }} Є</p>
+                <button class="btn custombtn" (click)="onClickReserve(chef)">Bérlés</button>
+            </div>
+            
+            </div>
+        </div>
+    }
+
+
+
+</div>

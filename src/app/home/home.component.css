@@ -1,0 +1,84 @@
+.firsttext{
+    font-size: 40px;
+    line-height: 0.9;
+
+}
+.firstsection{
+    display: flex;
+    
+
+}
+.othersections{
+    display: flex;
+}
+
+
+
+.highlight1{
+    color: var(--pc)
+}
+
+.casualtext{
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.othertext{
+    font-size: 17px;
+    line-height: 1.8;    
+}
+
+.highlightletter{
+    color: var(--pc);
+    font-size: 60px;
+    text-decoration: none;
+}
+
+.highlightword{
+
+    
+    font-size: 26px;
+}
+
+@media (max-width: 767px) {
+    .firstsection{
+        flex-direction: column;
+        
+
+    }
+    .othersections{
+        flex-direction: column;
+        
+
+    }
+    .largedisplay{
+        display: none;
+    }
+
+
+    
+
+}
+@media (min-width: 768px) {
+    .chefimg{
+        width: 50%;
+        height: 50%;
+    }
+    .firstsection{
+        flex-direction: row;
+        
+
+    }
+    .othersections{
+        flex-direction: row;
+        
+
+    }
+    .smalldisplay{
+        display: none;
+    }
+    .chefimg{
+        margin-right: 10px;
+        margin-left: 10px;
+    }
+}
